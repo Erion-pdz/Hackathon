@@ -1,0 +1,333 @@
+:host {
+  --app-radius: 16px;
+  --app-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+}
+
+/* Fond doux */
+ion-content {
+  --background: linear-gradient(135deg, #e8e9f3 0%, #f5f5ff 100%);
+  color: #222;
+}
+
+/* Toolbar primaire visible */
+ion-toolbar[color='primary'] {
+  --background: var(--ion-color-primary);
+  --color: var(--ion-color-primary-contrast);
+  box-shadow: 0 6px 16px rgba(108, 92, 231, 0.25);
+}
+
+ion-title {
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+/* Boutons avec espacement */
+ion-button {
+  --border-radius: 999px;
+  --box-shadow: none;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  margin: 10px 0;
+  min-height: 48px;
+}
+
+ion-button[color='primary'] {
+  --background: linear-gradient(135deg, #6c5ce7 0%, #7b6cf0 100%);
+  box-shadow: 0 8px 16px rgba(108, 92, 231, 0.3);
+}
+
+ion-button[color='primary']:active {
+  box-shadow: 0 12px 24px rgba(108, 92, 231, 0.45);
+  transform: translateY(-2px);
+}
+
+ion-button[fill='outline'] {
+  --border-color: rgba(108, 92, 231, 0.3);
+  --border-width: 2px;
+  --color: var(--ion-color-primary);
+  --background: rgba(108, 92, 231, 0.02);
+}
+
+ion-button[fill='outline']:active {
+  --background: rgba(108, 92, 231, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Cards */
+ion-card {
+  border-radius: var(--app-radius);
+  box-shadow: var(--app-shadow);
+  overflow: hidden;
+  margin: 20px 0;
+  transition: box-shadow 0.3s ease;
+}
+
+ion-card:hover {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+}
+
+ion-card img {
+  display: block;
+  width: 100%;
+}
+
+ion-card-header {
+  padding: 16px;
+  background: rgba(108, 92, 231, 0.02);
+}
+
+ion-card-content {
+  padding: 16px;
+  font-size: 14px;
+  color: #666;
+}
+
+/* Squelettes */
+ion-skeleton-text {
+  border-radius: 10px;
+}
+
+/* Retour lisible */
+ion-back-button {
+  --color: #fff;
+}
+
+/* Titre de bienvenue */
+h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0;
+}
+
+h1 + p {
+  font-size: 14px;
+  color: #999;
+}
+
+.welcome-banner {
+  text-align: center;
+  margin: 32px 0 40px 0;
+  animation: slideDown 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+
+  h1 {
+    color: #222;
+    font-size: 36px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0;
+    letter-spacing: -0.5px;
+  }
+
+  p {
+    color: #555;
+    font-size: 15px;
+    margin: 8px 0 0 0;
+    font-weight: 500;
+  }
+}
+
+.action-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.action-card {
+  padding: 28px 20px;
+  border-radius: var(--app-radius);
+  box-shadow: var(--app-shadow);
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-height: 160px;
+  justify-content: center;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  &:hover:not(.disabled) {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.15);
+
+    &::before {
+      opacity: 1;
+    }
+  }
+
+  &:active:not(.disabled) {
+    transform: translateY(-4px) scale(0.98);
+  }
+
+  &.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .card-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  h2 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 8px 0;
+    color: #222;
+  }
+
+  p {
+    font-size: 13px;
+    color: #999;
+    margin: 0;
+  }
+
+  .card-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #6c5ce7;
+  }
+}
+
+.primary-card {
+  background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+  color: white;
+
+  h2, p { color: white; }
+  p { opacity: 0.9; }
+
+  .card-icon {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    backdrop-filter: blur(10px);
+  }
+}
+
+.secondary-card {
+  background: linear-gradient(135deg, #00c2a8 0%, #48e0b8 100%);
+  color: white;
+
+  h2, p { color: white; }
+  p { opacity: 0.9; }
+
+  .card-icon {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    backdrop-filter: blur(10px);
+  }
+}
+
+.tertiary-card {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ff8c8c 100%);
+  color: white;
+
+  h2, p { color: white; }
+  p { opacity: 0.9; }
+
+  .card-icon {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    backdrop-filter: blur(10px);
+  }
+}
+
+.last-photo-section {
+  margin-top: 40px;
+  margin-bottom: 20px;
+
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #222;
+    margin: 0 0 12px 0;
+  }
+}
+
+.photo-card {
+  position: relative;
+  border-radius: var(--app-radius);
+  overflow: hidden;
+  box-shadow: var(--app-shadow);
+  transition: all 0.3s ease;
+
+  &:hover {
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.15);
+    transform: scale(1.02);
+  }
+
+  img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .photo-info {
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+
+    .photo-date {
+      font-size: 13px;
+      color: #222;
+      margin: 0;
+      font-weight: 500;
+    }
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

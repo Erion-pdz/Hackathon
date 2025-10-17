@@ -1,0 +1,111 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/" text="← Retour" class="back-btn"></ion-back-button>
+    </ion-buttons>
+    <ion-title>
+      <ion-icon name="images" style="margin-right: 8px;"></ion-icon>
+      Galerie
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- Squelettes pendant le chargement -->
+  <ion-list *ngIf="loading">
+    <ion-item *ngFor="let i of [1,2,3,4]">
+      <ion-thumbnail slot="start">
+        <ion-skeleton-text animated style="width: 80px; height: 80px;"></ion-skeleton-text>
+      </ion-thumbnail>
+      <ion-label>
+        <ion-skeleton-text animated style="width: 60%; height: 16px;"></ion-skeleton-text>
+        <ion-skeleton-text animated style="width: 40%; height: 12px; margin-top: 8px;"></ion-skeleton-text>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <ion-list *ngIf="!loading && photos.length; else empty">
+    <ion-item *ngFor="let p of photos; trackBy: trackById" lines="none" (click)="openPhotoModal(p)" style="cursor: pointer;">
+      <ion-thumbnail slot="start">
+        <div style="width: 80px; height: 80px; background: #f0f0f0; border-radius: 8px; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+          <img 
+            [src]="getPhotoPath(p)" 
+            alt="Photo"
+            (error)="onImageError($event)"
+            style="width: 100%; height: 100%; object-fit: cover;" />
+        </div>
+      </ion-thumbnail>
+
+      <ion-label>
+        <div style="font-weight: 600; font-size: 14px; color: #222;">{{ p.createdAt | date:'d MMM y' }}</div>
+        <div style="font-size: 12px; opacity: 0.7; margin-top: 4px; color: #666;">{{ p.createdAt | date:'HH:mm' }}</div>
+        <div *ngIf="p.lat && p.lng" style="font-size: 11px; opacity: 0.6; margin-top: 4px; color: #666;">📍 {{ p.lat | number:'1.4-4' }}, {{ p.lng | number:'1.4-4' }}</div>
+      </ion-label>
+
+      <ion-button slot="end" fill="clear" (click)="$event.stopPropagation(); like(p)" [disabled]="!photoSvc" size="small">
+        <span style="font-size: 20px;">{{ p.liked ? '❤️' : '🤍' }}</span>
+      </ion-button>
+      <ion-button slot="end" fill="clear" color="danger" (click)="$event.stopPropagation(); remove(p)" [disabled]="!photoSvc" size="small">
+        <span style="font-size: 20px;">🗑️</span>
+      </ion-button>
+    </ion-item>
+  </ion-list>
+
+  <ng-template #empty>
+    <div style="text-align: center; padding: 40px 20px;">
+      <span style="font-size: 64px; opacity: 0.3; display: block; margin-bottom: 16px;">🖼️</span>
+      <h2 style="font-weight: 600; margin: 0; color: #999;">Aucune photo</h2>
+      <p style="color: #bbb; margin: 8px 0 24px 0;">Commencez par prendre une photo</p>
+      <ion-button color="primary" shape="round" (click)="take()" [disabled]="!photoSvc">
+        <span style="margin-right: 8px;">📸</span>
+        Ajouter une photo
+      </ion-button>
+    </div>
+  </ng-template>
+
+  <!-- FAB pour capturer rapidement -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button color="primary" (click)="take()" [disabled]="!photoSvc || loading">
+      <span style="font-size: 24px;">📸</span>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>
+
+<!-- Modal pour afficher la photo en grand -->
+<ion-modal [isOpen]="!!selectedPhotoModal" (didDismiss)="closePhotoModal()">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar color="primary">
+        <ion-buttons slot="start">
+          <ion-button (click)="closePhotoModal()">
+            <span style="font-size: 20px;">✕</span>
+          </ion-button>
+        </ion-buttons>
+        <ion-title>Photo</ion-title>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content class="ion-padding" *ngIf="selectedPhotoModal">
+      <div style="width: 100%; display: flex; justify-content: center; margin-top: 20px;">
+        <img 
+          [src]="getPhotoPath(selectedPhotoModal)" 
+          alt="Photo"
+          (error)="onImageError($event)"
+          style="max-width: 100%; max-height: 70vh; border-radius: 12px; object-fit: contain;" />
+      </div>
+      <div style="margin-top: 20px; text-align: center;">
+        <p style="color: #222; font-weight: 600;">{{ selectedPhotoModal.createdAt | date:'EEEE d MMMM y à HH:mm' }}</p>
+        <p *ngIf="selectedPhotoModal.lat && selectedPhotoModal.lng" style="color: #666; font-size: 13px;">📍 {{ selectedPhotoModal.lat | number:'1.4-4' }}, {{ selectedPhotoModal.lng | number:'1.4-4' }}</p>
+      </div>
+      <div style="display: flex; gap: 12px; margin-top: 20px;">
+        <ion-button expand="block" color="primary" (click)="like(selectedPhotoModal)" [disabled]="!photoSvc">
+          <span style="margin-right: 8px;">{{ selectedPhotoModal.liked ? '❤️' : '🤍' }}</span>
+          {{ selectedPhotoModal.liked ? 'Aimé' : 'J\'aime' }}
+        </ion-button>
+        <ion-button expand="block" color="danger" (click)="remove(selectedPhotoModal); closePhotoModal();" [disabled]="!photoSvc">
+          <span style="margin-right: 8px;">🗑️</span>
+          Supprimer
+        </ion-button>
+      </div>
+    </ion-content>
+  </ng-template>
+</ion-modal>

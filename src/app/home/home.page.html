@@ -1,0 +1,64 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>
+      <span style="margin-right: 8px;">📸</span>
+      Capsule Photo
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" scroll-y="true">
+  <!-- Bannière de bienvenue -->
+  <div class="welcome-banner">
+    <h1>Bienvenue</h1>
+    <p>Capturez vos meilleurs moments</p>
+  </div>
+
+  <!-- Grille de boutons modernes -->
+  <div class="action-grid">
+    <!-- Bouton Prendre une photo -->
+    <div class="action-card primary-card" (click)="take()" [class.disabled]="!photoSvc || loading">
+      <div class="card-icon">
+        <span style="font-size: 48px;">📸</span>
+      </div>
+      <h2>📸 Prendre une photo</h2>
+      <p>Capturez l'instant présent</p>
+      <div class="card-badge" *ngIf="loading">En cours...</div>
+    </div>
+
+    <!-- Bouton Galerie -->
+    <div class="action-card secondary-card" routerLink="/gallery">
+      <div class="card-icon">
+        <span style="font-size: 48px;">🖼️</span>
+      </div>
+      <h2>🖼️ Galerie</h2>
+      <p>Voir toutes vos photos</p>
+    </div>
+
+    <!-- Bouton Carte -->
+    <div class="action-card tertiary-card" routerLink="/map">
+      <div class="card-icon">
+        <span style="font-size: 48px;">🗺️</span>
+      </div>
+      <h2>🗺️ Carte</h2>
+      <p>Emplacements des photos</p>
+    </div>
+  </div>
+
+  <!-- Dernière photo -->
+  <div *ngIf="!loading && last" class="last-photo-section">
+    <h3>📷 Dernière photo</h3>
+    <div class="photo-card">
+      <div style="width: 100%; height: 280px; background: #f0f0f0; border-radius: 12px; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+        <img 
+          [src]="getPhotoPath(last)" 
+          alt="Dernière photo"
+          (error)="onPhotoError($event)"
+          style="width: 100%; height: 100%; object-fit: cover;" />
+      </div>
+      <div class="photo-info">
+        <p class="photo-date">{{ last.createdAt | date:'EEEE d MMMM y à HH:mm' }}</p>
+      </div>
+    </div>
+  </div>
+</ion-content>

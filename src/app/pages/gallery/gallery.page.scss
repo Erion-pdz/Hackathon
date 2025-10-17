@@ -1,0 +1,126 @@
+:host {
+  --app-radius: 14px;
+  --app-radius-sm: 10px;
+  --app-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* Fond + toolbar */
+ion-content {
+  --background: linear-gradient(135deg, #e8e9f3 0%, #f5f5ff 100%);
+  color: #222;
+}
+ion-toolbar[color='primary'] {
+  --background: var(--ion-color-primary);
+  --color: var(--ion-color-primary-contrast);
+  box-shadow: 0 6px 16px rgba(108, 92, 231, 0.25);
+}
+ion-title {
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: #fff;
+}
+ion-back-button { --color: #fff; }
+
+/* Back button amélioré */
+.back-btn {
+  --color: #fff;
+  --icon-font-size: 22px;
+  --padding-start: 8px;
+  --padding-end: 8px;
+  --min-height: 40px;
+  --min-width: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-weight: 600;
+  font-size: 14px;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.08);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+ion-back-button::before {
+  border-radius: 50%;
+  padding: 8px;
+}
+
+/* Liste propre */
+ion-list {
+  background: transparent;
+}
+ion-item {
+  --padding-start: 8px;
+  --inner-padding-end: 8px;
+  --min-height: 76px;
+  border-radius: var(--app-radius-sm);
+  margin: 6px 0;
+  --background: rgba(108, 92, 231, 0.03);
+  transition: all 0.2s ease;
+}
+ion-item:active {
+  --background: rgba(108, 92, 231, 0.08);
+  transform: scale(0.98);
+}
+ion-thumbnail img {
+  border-radius: 8px;
+}
+ion-label {
+  font-weight: 500;
+  color: #222;
+}
+
+/* Boutons d'action (cœur, trash) */
+ion-button[slot='end'] {
+  --padding-start: 6px;
+  --padding-end: 6px;
+  --min-height: 36px;
+  --border-radius: 50%;
+  transition: all 0.2s ease;
+}
+ion-button[slot='end']:active {
+  transform: scale(1.15);
+}
+ion-button[slot='end'] ion-icon {
+  font-size: 20px;
+  margin: 0;
+}
+
+/* Cœur rouge quand liké */
+ion-button[fill='clear'] ion-icon[name='heart'] {
+  color: #e91e48;
+}
+
+/* FAB premium */
+ion-fab-button {
+  --border-radius: 50%;
+  --box-shadow: 0 12px 28px rgba(108, 92, 231, 0.45);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+ion-fab-button:active,
+ion-fab-button:hover {
+  --box-shadow: 0 16px 40px rgba(108, 92, 231, 0.6);
+  transform: scale(1.1);
+}
+
+/* Squelettes */
+ion-skeleton-text {
+  border-radius: 10px;
+}
+
+/* État vide */
+div[style*='text-align: center'] {
+  ion-icon {
+    animation: float 3s ease-in-out infinite;
+  }
+  color: #222;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
